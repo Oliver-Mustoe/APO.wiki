@@ -43,7 +43,7 @@ After this, we ran the playbook from inside the `ceph-ansible` directory and ran
 
 Now the installation is complete, and the dashboard will be accessible, in our case **http://ceph02-parker:8000**
 
-# Client configuration
+### Client configuration
 Then we used the UI to create a pool including our three nodes.
 
 ## Issues we had:
