@@ -14,7 +14,14 @@ ceph02-parker: 10.0.5.17
 | ----------- | ----------- | ----------- |
 | ceph01-parker      | ceph02-parker       | ansible01-parker       |
 |    |         | ceph01-parker        |
-|       |        | ceph02-parker       |
+|       |        | ceph02-parker       |  
+
+**From the official ceph documentation (https://docs.ceph.com/en/mimic/start/intro/):**  
+Monitors: A Ceph Monitor (ceph-mon) maintains maps of the cluster state, including the monitor map, manager map, the OSD map, and the CRUSH map. These maps are critical cluster state required for Ceph daemons to coordinate with each other. Monitors are also responsible for managing authentication between daemons and clients. At least three monitors are normally required for redundancy and high availability.  
+
+Managers: A Ceph Manager daemon (ceph-mgr) is responsible for keeping track of runtime metrics and the current state of the Ceph cluster, including storage utilization, current performance metrics, and system load. The Ceph Manager daemons also host python-based plugins to manage and expose Ceph cluster information, including a web-based dashboard and REST API. At least two managers are normally required for high availability.  
+
+Ceph OSDs: A Ceph OSD (object storage daemon, ceph-osd) stores data, handles data replication, recovery, rebalancing, and provides some monitoring information to Ceph Monitors and Managers by checking other Ceph OSD Daemons for a heartbeat. At least 3 Ceph OSDs are normally required for redundancy and high availability.  
 ## Instructions
 Follow the **Automation with Ansible** lab until you are about to install Webmin on the target systems. The following is a link to that lab: [Ansible Automation Lab](https://docs.google.com/document/d/1-u8_N5nHMSmyXe9ZNLX6zxYon4WXxQjeyp0wT7TuJeI/edit#heading=h.qt02ywaf56w2)
 
@@ -67,3 +74,5 @@ When the pool is created, use replicated, auto-scaler on
 - Resource hungry 
 
 - Documentation is sub-par (normal and ansible)
+
+## Sources:
