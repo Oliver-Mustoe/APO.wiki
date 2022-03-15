@@ -11,6 +11,12 @@ ceph01-parker: 10.0.5.16
 
 ceph02-parker: 10.0.5.17
 
+## Our cluster:
+| Monitor      | Manager | OSDs |
+| ----------- | ----------- | ----------- |
+| ceph01-parker      | ceph02-parker       | ansible01-parker       |
+|    |         | ceph01-parker        |
+|       |        | ceph02-parker       |
 ## Instructions
 Follow the **Automation with Ansible** lab until you are about to install Webmin on the target systems. The following is a link to that lab: [Ansible Automation Lab](https://docs.google.com/document/d/1-u8_N5nHMSmyXe9ZNLX6zxYon4WXxQjeyp0wT7TuJeI/edit#heading=h.qt02ywaf56w2)
 
