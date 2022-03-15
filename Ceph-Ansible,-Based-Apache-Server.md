@@ -76,3 +76,4 @@ When the pool is created, use replicated, auto-scaler on
 - Documentation is sub-par (normal and ansible)
 
 ## Sources:
+## Reflection- :
