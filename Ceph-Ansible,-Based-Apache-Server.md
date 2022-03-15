@@ -1,11 +1,9 @@
 ### Parker, Oliver, Abijah
 
-## Assigned IPs and hostnames:
+## Relevent Assigned IPs and hostnames:
 controller01-parker: 10.0.5.90 
 
-ansible01-parker: 10.0.5.91 
-
-ansible02-parker: 10.0.5.92 
+ansible01-parker: 10.0.5.91  
 
 ceph01-parker: 10.0.5.16 
 
