@@ -35,8 +35,11 @@ Using the instructions provided in that same lab, add two additional CentOS 7 ta
 Next run `git clone -b stable-6.0 https://github.com/ceph/ceph-ansible.git --recursive`
 
 
-Next, we configured the `ceph-ansible` configuration file as seen in the project GitHub and as highlighted below
+Next, we configured the `ceph-ansible` configuration files as seen in the project GitHub and as highlighted below:
 
+After that we populated a 'inventory' file with the following information:
+```
+```
 
 After this, we ran the playbook from inside the `ceph-ansible` directory and ran `site-container.yml`.
 
