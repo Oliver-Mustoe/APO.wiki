@@ -132,3 +132,5 @@ Setting up with a service
  https://fedingo.com/how-to-mount-remote-directory-or-filesystem-in-linux/   
 
  https://unix.stackexchange.com/questions/222944/mount-with-sshfs-and-write-file-permissions   
+
+https://docs.rackspace.com/support/how-to/add-a-linux-user-with-document-root-permissions/  
