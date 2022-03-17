@@ -87,7 +87,7 @@ Whenever you unmount, run the following command on the mounted system:
 `sudo fusermount -u apache_web_root/`  
 
 
-Will need to set uploaded data as accessible with the command for example (will be nested from within directory with date on it):  
+Will need to set uploaded data as accessible, for example (will be nested from within directory with date on it):  
 `sudo chmod 755 2022-03-17/135323751591`
 
 An example HTML file used for accessing uploaded data:
