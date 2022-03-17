@@ -8,6 +8,7 @@ ceph02-parker: 10.0.5.17
 wks01-parker: 10.0.5.150
 
 ## High Level Architecture of Onionshare:
+![Onionshare](https://user-images.githubusercontent.com/71083461/158861676-d1a94350-a9ec-4747-a386-0729fd242712.png)
 
 ## Instructions
 **On Ceph01-parker:** 
@@ -46,9 +47,11 @@ The output should look like this:
 
 In the browser pop-up, enter the URL provided in the CentOS box on the Tor browser in the Windows box.
 
-If the URL is entered correctly, you should be able to see the files specified from the CentOS box
-
+If the URL is entered correctly, you should be able to see the files specified from the CentOS box:  
+![wonion](https://user-images.githubusercontent.com/71083461/158861820-bf30f149-a53a-44be-8af5-230e386aad1e.jpg)
 ### Test Case: Apache
+![Onionshare - Copy](https://user-images.githubusercontent.com/71083461/158862887-b234bafe-25d3-4a80-9de9-e73ffbbcdfff.png)  
+
 Use above steps to install onionshare on ceph02, password can be the same or different
 
 Install sshfs for remote file mounting (on both systems):  
@@ -72,14 +75,15 @@ Mount ceph02’s webroot to a folder on ceph01 (in this case “apache_web_root�
 `sudo sshfs deployer@ceph02-parker:  
 /var/ww/html apache_web_root/ -o nonempty`
 
-On ceph02, run the following onionshare command to access the set filesystem:  
+On ceph02, run the following onionshare command to access the set filesystem from Tor browser:  
 `onionshare –public –receive –data-dir /var/www/html`
 
-On ceph01, run the following onionshare command to see the set filesystem (any changes made to the filesystem needs command to be re run):  
+On ceph01, run the following onionshare command to see the set filesystem from Tor browser (any changes made to the filesystem needs command to be re-run):  
 `onionshare –public –website apache_web_root/`
 
 Whenever you unmount, run the following command on the mounted system:  
-`sudo fusermount -u apache_web_root/`
+`sudo fusermount -u apache_web_root/`  
+
 
 ## Issues we had:
 Needed to install dependencies (tor, pip) before installing and using OnionShare
@@ -99,8 +103,12 @@ Needed to research how to "keep" files long term (make accessible on startup, an
 - Designed as a temporary storage solution
 
 ## Sources:
-[https://docs.onionshare.org/2.5/en/advanced.html#cli](https://docs.onionshare.org/2.5/en/advanced.html#cli)  
- 
-[https://stackoverflow.com/questions/41337082/install-tor-on-a-centos-7-server](https://stackoverflow.com/questions/41337082/install-tor-on-a-centos-7-server) 
- 
-[https://support.torproject.org/rpm/](https://support.torproject.org/rpm/) 
+ https://docs.onionshare.org/2.5/en/advanced.html#cli  
+
+ https://stackoverflow.com/questions/41337082/install-tor-on-a-centos-7-server   
+
+ https://support.torproject.org/rpm/   
+
+ https://fedingo.com/how-to-mount-remote-directory-or-filesystem-in-linux/   
+
+ https://unix.stackexchange.com/questions/222944/mount-with-sshfs-and-write-file-permissions   
