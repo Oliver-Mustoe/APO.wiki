@@ -22,7 +22,7 @@ Run the following commands as deployer sudo user, **NOT ROOT**
 Install dependencies for OnionShare:  
 `sudo yum install python3-pip gcc python3-devel -y`  
 
-Install OnionShare:
+Install OnionShare:  
 `pip3 install –user onionshare-cli`  
 
 Install the needed repository for Tor, then Tor:  
@@ -73,7 +73,7 @@ Allow deployer user on ceph02 the ability to edit the web root with the followin
 
 Relog as deployer  
 
-Mount ceph02’s webroot to a folder on ceph01 (in this case “apache_web_root”, run on ceph01), options make it so the folder does not need to be empty:
+Mount ceph02’s webroot to a folder on ceph01 (in this case “apache_web_root”, run on ceph01), options make it so the folder does not need to be empty:  
 `sudo sshfs deployer@ceph02-parker:  
 /var/ww/html apache_web_root/ -o nonempty`
 
