@@ -16,10 +16,6 @@ wks01-parker: 10.0.5.150
 
 `pip3 install –user onionshare-cli`
 
-`onionshare-cli`
-
-`onionshare-cli –help`
-
 `yum install epel-release -y`
 
 `yum install tor -y`
