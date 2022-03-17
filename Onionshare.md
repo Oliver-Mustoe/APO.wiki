@@ -7,23 +7,29 @@ ceph02-parker: 10.0.5.17
 
 wks01-parker: 10.0.5.150
 
-## Our cluster:
+## High Level Architecture of Onionshare:
 
 ## Instructions
 **On Ceph01-parker:** 
 
-Run the following commands as a named sudo user, **NOT ROOT**
+Create a sudo user named deployer:    
+`sudo -mk /etc/skel -s /bin/bash -d /home/deployer -G wheel deployer`  
+`passwd deployer`  
 
-`sudo yum install python3-pip gcc python3-devel -y`
+Run the following commands as deployer sudo user, **NOT ROOT**
 
-`pip3 install –user onionshare-cli`
+Install dependencies for Onionshare:  
+`sudo yum install python3-pip gcc python3-devel -y`  
 
-`yum install epel-release -y`
+Install Onionshare:
+`pip3 install –user onionshare-cli`  
 
-`yum install tor -y`
+Install the needed repository for Tor, then Tor:  
+`yum install epel-release -y`  
+`yum install tor -y`  
 
-`onionshare-cli –website –receive –public filename`
-**SHOULD GIVE A ADDRESS TO BROWSE**, copy for reference
+With it working you should be able to run the following commands and receieve a list of possible commands and options:  
+`onionshare-cli –-help`  
 
 ### Client configuration
 **On Wks01-parker**
@@ -32,10 +38,48 @@ Browse to torproject.org and download **tor for Windows**
 
 Follow the setup wizard, using _default_ options, then select “Finish”
 
+On the Ceph01, run the following command to receive a web address for a file (in this example, a folder named "foo" with another nested inside it named "bar"):
+`onionshare-cli --public --website foo/`  
+
+The output should look like this:  
+![onionshare](https://user-images.githubusercontent.com/71083461/158860972-e547aa55-5aa1-4212-8c63-2416f4910609.jpg)  
+
 In the browser pop-up, enter the URL provided in the CentOS box on the Tor browser in the Windows box.
 
 If the URL is entered correctly, you should be able to see the files specified from the CentOS box
 
+### Test Case: Apache
+Use above steps to install onionshare on ceph02, password can be the same or different
+
+Install sshfs for remote file mounting (on both systems):  
+`sudo yum install sshfs`
+
+Install Apache on ceph02:  
+`sudo yum instal httpd -y`
+
+In /etc/fuse.conf, edit the “# user_allow_other” to no longer have a # next to it, this is needed so that other users than root can run sshfs. Do this for both systems:  
+`user_allow_other`
+
+
+Allow deployer user on ceph02 the ability to edit the web root with the following commands:  
+`sudo usermod -a -G apache deployer`
+`sudo chgrp -R apache /var/www/html`
+`sudo chmod -R g+w /var/www/html`  
+
+Relog as deployer  
+
+Mount ceph02’s webroot to a folder on ceph01 (in this case “apache_web_root”, run on ceph01), options make it so the folder does not need to be empty:
+`sudo sshfs deployer@ceph02-parker:  
+/var/ww/html apache_web_root/ -o nonempty`
+
+On ceph02, run the following onionshare command to access the set filesystem:  
+`onionshare –public –receive –data-dir /var/www/html`
+
+On ceph01, run the following onionshare command to see the set filesystem (any changes made to the filesystem needs command to be re run):  
+`onionshare –public –website apache_web_root/`
+
+Whenever you unmount, run the following command on the mounted system:  
+`sudo fusermount -u apache_web_root/`
 
 ## Issues we had:
 Needed to install dependencies (tor, pip) before installing and using OnionShare
