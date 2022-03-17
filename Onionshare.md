@@ -60,5 +60,3 @@ Needed to research how to "keep" files long term (make accessible on startup, an
 [https://stackoverflow.com/questions/41337082/install-tor-on-a-centos-7-server](https://stackoverflow.com/questions/41337082/install-tor-on-a-centos-7-server) 
  
 [https://support.torproject.org/rpm/](https://support.torproject.org/rpm/) 
-
-## Reflection- :
