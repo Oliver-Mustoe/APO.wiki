@@ -1,16 +1,16 @@
 ### Parker, Oliver, Abijah
 
-## Relevant Assigned IPs and hostnames:
+## Relevant Assigned IPs, Hostnames, and Operating Systems:
 ceph01-parker: 10.0.5.16 - CentOS7 
 
 ceph02-parker: 10.0.5.17 - CentOS7 
 
 wks01-parker: 10.0.5.150 - Windows 10 workstation
 
-## High Level Architecture of Onionshare:
+## High Level Architecture of OnionShare:
 ![Onionshare](https://user-images.githubusercontent.com/71083461/158861676-d1a94350-a9ec-4747-a386-0729fd242712.png)
 
-## Installation of Onionshare on Server
+## Installation of OnionShare on Server
 **On Ceph01-parker:** 
 
 Create a sudo user named deployer:    
@@ -19,20 +19,20 @@ Create a sudo user named deployer:
 
 Run the following commands as deployer sudo user, **NOT ROOT**
 
-Install dependencies for Onionshare:  
+Install dependencies for OnionShare:  
 `sudo yum install python3-pip gcc python3-devel -y`  
 
-Install Onionshare:
+Install OnionShare:
 `pip3 install –user onionshare-cli`  
 
 Install the needed repository for Tor, then Tor:  
 `yum install epel-release -y`  
 `yum install tor -y`  
 
-With it working you should be able to run the following commands and receieve a list of possible commands and options:  
+With it working you should be able to run the following commands and receive a list of possible commands and options:  
 `onionshare-cli –-help`  
 
-### Client configuration for Onionshare
+### Client configuration for OnionShare
 **On Wks01-parker**
 
 Browse to torproject.org and download **tor for Windows**
@@ -54,7 +54,7 @@ If the URL is entered correctly, you should be able to see the files specified f
 ### Test Case: Apache
 ![Onionshare - Copy](https://user-images.githubusercontent.com/71083461/158862887-b234bafe-25d3-4a80-9de9-e73ffbbcdfff.png)  
 
-Use above steps to install onionshare on ceph02, password can be the same or different
+Use above steps to install OnionShare on ceph02, password can be the same or different
 
 Install sshfs for remote file mounting (on both systems):  
 `sudo yum install sshfs`
@@ -80,7 +80,7 @@ Mount ceph02’s webroot to a folder on ceph01 (in this case “apache_web_root�
 On ceph02, run the following onionshare command to access the set filesystem from Tor browser:  
 `onionshare –public –receive –data-dir /var/www/html`
 
-On ceph01, run the following onionshare command to see the set filesystem from Tor browser (any changes made to the filesystem needs command to be re-run):  
+On ceph01, run the following OnionShare command to see the set filesystem from Tor browser (any changes made to the filesystem needs command to be re-run):  
 `onionshare –public –website apache_web_root/`
 
 Whenever you unmount, run the following command on the mounted system:  
