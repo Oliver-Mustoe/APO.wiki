@@ -1,11 +1,11 @@
 ### Parker, Oliver, Abijah
 
 ## Relevant Assigned IPs and hostnames:
-ceph01-parker: 10.0.5.16 
+ceph01-parker: 10.0.5.16 - CentOS7 
 
-ceph02-parker: 10.0.5.17
+ceph02-parker: 10.0.5.17 - CentOS7 
 
-wks01-parker: 10.0.5.150
+wks01-parker: 10.0.5.150 - Windows 10 workstation
 
 ## High Level Architecture of Onionshare:
 ![Onionshare](https://user-images.githubusercontent.com/71083461/158861676-d1a94350-a9ec-4747-a386-0729fd242712.png)
