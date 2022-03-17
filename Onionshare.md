@@ -5,6 +5,8 @@ ceph01-parker: 10.0.5.16
 
 ceph02-parker: 10.0.5.17
 
+wks01-parker: 10.0.5.150
+
 ## Our cluster:
 
 ## Instructions
