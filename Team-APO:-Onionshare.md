@@ -10,7 +10,7 @@ wks01-parker: 10.0.5.150
 ## High Level Architecture of Onionshare:
 ![Onionshare](https://user-images.githubusercontent.com/71083461/158861676-d1a94350-a9ec-4747-a386-0729fd242712.png)
 
-## Instructions
+## Installation of Onionshare on Server
 **On Ceph01-parker:** 
 
 Create a sudo user named deployer:    
@@ -32,7 +32,7 @@ Install the needed repository for Tor, then Tor:
 With it working you should be able to run the following commands and receieve a list of possible commands and options:  
 `onionshare-cli –-help`  
 
-### Client configuration
+### Client configuration for Onionshare
 **On Wks01-parker**
 
 Browse to torproject.org and download **tor for Windows**
@@ -49,6 +49,8 @@ In the browser pop-up, enter the URL provided in the CentOS box on the Tor brows
 
 If the URL is entered correctly, you should be able to see the files specified from the CentOS box:  
 ![wonion](https://user-images.githubusercontent.com/71083461/158861820-bf30f149-a53a-44be-8af5-230e386aad1e.jpg)
+
+
 ### Test Case: Apache
 ![Onionshare - Copy](https://user-images.githubusercontent.com/71083461/158862887-b234bafe-25d3-4a80-9de9-e73ffbbcdfff.png)  
 
@@ -85,10 +87,28 @@ Whenever you unmount, run the following command on the mounted system:
 `sudo fusermount -u apache_web_root/`  
 
 
+Will need to set uploaded data as accessible with the command for example (will be nested from within directory with date on it):  
+`sudo chmod 755 2022-03-17/135323751591`
+
+An example HTML file used for accessing uploaded data:
+```
+<html>
+<head>
+</head>
+<body>
+<center>
+Example link to file: <a href=2022-03-17/135323751591/test.html> Link</a>
+</body>
+</center>
+</html>
+```
+
 ## Issues we had:
 Needed to install dependencies (tor, pip) before installing and using OnionShare
 
-Needed to research how to "keep" files long term (make accessible on startup, and not lose access when closing browser tab)
+Needed to research how to "keep" files long term (make accessible on startup, and not lose access when closing browser tab)  
+
+Setting up with a service
 ## Pros:
 - Lightning Fast Setup
 - Secured using Tor proxies
