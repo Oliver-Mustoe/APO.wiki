@@ -10,7 +10,9 @@ wks01-parker: 10.0.5.150
 ## Our cluster:
 
 ## Instructions
-**On Ceph01-parker:**
+**On Ceph01-parker:** 
+
+Run the following commands as a named sudo user, **NOT ROOT**
 
 `sudo yum install python3-pip gcc python3-devel -y`
 
