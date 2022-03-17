@@ -78,10 +78,10 @@ Mount ceph02’s webroot to a folder on ceph01 (in this case “apache_web_root�
 /var/ww/html apache_web_root/ -o nonempty`
 
 On ceph02, run the following onionshare command to access the set filesystem from Tor browser:  
-`onionshare –public –receive –data-dir /var/www/html`
+`onionshare-cli –public –receive –data-dir /var/www/html`
 
 On ceph01, run the following OnionShare command to see the set filesystem from Tor browser (any changes made to the filesystem needs command to be re-run):  
-`onionshare –public –website apache_web_root/`
+`onionshare-cli –public –website apache_web_root/`
 
 Whenever you unmount, run the following command on the mounted system:  
 `sudo fusermount -u apache_web_root/`  
